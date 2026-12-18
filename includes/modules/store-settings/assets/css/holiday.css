@@ -1,0 +1,160 @@
+/* Isolated in the decoration's shadow root. Only the active pair is requested. */
+:host {
+    color-scheme: light;
+    --edge: max(8px, env(safe-area-inset-left));
+    --base: calc(14px + env(safe-area-inset-bottom));
+    --lower: clamp(66px, 8vw, 122px);
+}
+.scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.luxury { --art: url("../holidays/luxury.webp"); }
+.fashion { --art: url("../holidays/fashion.webp"); }
+.easter { --art: url("../holidays/easter.webp"); }
+.halloween { --art: url("../holidays/halloween.webp"); }
+.independence { --art: url("../holidays/independence.webp"); }
+.womens_day { --art: url("../holidays/womens_day.webp"); }
+
+.corner {
+    position: absolute;
+    left: var(--edge);
+    aspect-ratio: 1;
+    background: var(--art) var(--side) center / 200% 100% no-repeat;
+    filter: drop-shadow(0 5px 6px #4d281c22);
+}
+.top {
+    --side: left;
+    top: calc(var(--smt-holiday-top, 120px) + env(safe-area-inset-top));
+    width: clamp(58px, 7vw, 102px);
+    transform-origin: 50% 5%;
+    animation: smt-sway 7s ease-in-out infinite alternate;
+}
+.bottom {
+    --side: right;
+    bottom: var(--base);
+    width: var(--lower);
+    transform-origin: 50% 94%;
+    animation: smt-arrive .85s ease-out both;
+}
+.fashion .bottom {
+    animation: smt-arrive .85s ease-out both, smt-nod 5s 1s ease-in-out infinite alternate;
+}
+/* Clip the occasional silk reflection to the opaque parts of the ornament. */
+@supports (mask-image: linear-gradient(white, white)) {
+    .christmas .corner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        mask: var(--art) var(--side) center / 200% 100% no-repeat;
+        background: linear-gradient(112deg, transparent 42%, #fff6dc80 50%, transparent 58%) 100% 0 / 320% 100% no-repeat;
+        animation: smt-shine 12s ease-in-out infinite;
+    }
+    .christmas .bottom::after { animation-delay: 4s; }
+}
+.fashion .top::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 20px;
+    left: 50%;
+    bottom: 97%;
+    background: #be8a41;
+}
+.luxury .bottom::before,
+.fashion .bottom::before {
+    content: "";
+    position: absolute;
+    width: 16%;
+    aspect-ratio: 1;
+    left: 42%;
+    top: 2%;
+    background: radial-gradient(white, #fff4d8b3 27%, transparent 70%);
+    animation: smt-twinkle 6s ease-in-out infinite;
+}
+.fashion .bottom::before { left: 21%; top: 16%; }
+.halloween .bottom::before {
+    content: "";
+    position: absolute;
+    inset: 30% 12% 12%;
+    background: radial-gradient(#ffd26d70, transparent 70%);
+    animation: smt-twinkle 3s ease-in-out infinite;
+}
+.particle {
+    position: absolute;
+    top: -60px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    opacity: 0;
+    animation: smt-fall var(--duration) linear var(--delay) infinite;
+}
+.particle svg {
+    width: 100%;
+    height: 100%;
+    animation: smt-sway 4s ease-in-out infinite alternate;
+}
+.christmas .particle svg { filter: drop-shadow(0 1px 1px #876a4855); }
+.glint svg { animation: smt-twinkle 5s ease-in-out var(--delay) infinite; }
+.dismiss {
+    all: initial;
+    position: absolute;
+    left: var(--edge);
+    bottom: calc(var(--lower) + var(--base) + 6px);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #c7bba977;
+    border-radius: 50%;
+    background: #fffaf2ed;
+    color: #806755;
+    font: 22px/1 Georgia, serif;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.dismiss:hover { background: #fff; border-color: #a7906d; }
+.dismiss:focus-visible { outline: 2px solid #806755; outline-offset: 3px; }
+@media (max-width: 600px), (max-height: 500px) {
+    :host { --lower: 54px; }
+    .top { width: 44px; }
+}
+@media (max-height: 360px) {
+    .top { display: none; }
+}
+:host([paused]) .particle { display: none; }
+:host([paused]) .corner,
+:host([paused]) .corner::before,
+:host([paused]) .corner::after { animation: none; }
+@keyframes smt-fall {
+    from { transform: translate3d(0, -20px, 0) rotate(-18deg); opacity: 0; }
+    8%, 88% { opacity: .58; }
+    to {
+        transform: translate3d(var(--drift), calc(100vh + 100px), 0) rotate(28deg);
+        transform: translate3d(var(--drift), calc(100dvh + 100px), 0) rotate(28deg);
+        opacity: 0;
+    }
+}
+@keyframes smt-sway {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+}
+@keyframes smt-arrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes smt-nod {
+    from { transform: rotate(-2deg); }
+    to { transform: rotate(2deg); }
+}
+@keyframes smt-twinkle {
+    0%, 70%, 100% { opacity: .08; }
+    84% { opacity: 1; }
+}
+@keyframes smt-shine {
+    0%, 78% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
+}

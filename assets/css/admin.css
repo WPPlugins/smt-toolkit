@@ -1,0 +1,936 @@
+/* ===================================================================
+   GLOBAL PAGE WRAPPER
+=================================================================== */
+
+.smt-wrap {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===================================================================
+   PREMIUM HEADER
+=================================================================== */
+
+.smt-header {
+    padding: 32px 40px;
+    border-radius: 18px;
+    box-shadow:
+        0 8px 24px rgba(94,93,240,0.25),
+        0 4px 12px rgba(94,93,240,0.20);
+    margin-bottom: 28px;
+}
+
+.smt-header h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.smt-header-desc {
+    font-size: 16px;
+    opacity: 0.95;
+    margin: 0;
+}
+
+/* ===================================================================
+   TABS - PREMIUM NAVIGATION
+=================================================================== */
+
+.smt-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-left: 4px;
+}
+
+/* Mobile: single scrollable row (no wrapping) */
+@media (max-width: 782px) {
+    .smt-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+}
+
+.smt-tab {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #f2f2f7;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all .25s ease;
+    border: 1px solid #e2e2ea;
+    white-space: nowrap;
+}
+
+.smt-tab:hover {
+    background: #e9e9f4;
+}
+
+.smt-tab.active {
+    background: #5e5df0;
+    border-color: #5e5df0;
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(94,93,240,0.35);
+}
+
+/* ===================================================================
+   CONTENT AREA
+=================================================================== */
+
+.smt-content {
+    margin-top: 20px;
+}
+
+/* ===================================================================
+   MODULES WRAP
+=================================================================== */
+
+.smt-modules-wrap {
+    background: #fff;
+    padding: 30px 35px;
+    border-radius: 16px;
+    border: 1px solid #e2e2ea;
+    box-shadow:
+        0 3px 8px rgba(0,0,0,0.05),
+        0 6px 16px rgba(0,0,0,0.08);
+}
+
+.smt-modules-wrap h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.smt-modules-wrap .description {
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* ===================================================================
+   MODULES GRID
+=================================================================== */
+
+.smt-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+/* ===================================================================
+   MODULE CARD - PREMIUM STYLE
+=================================================================== */
+
+.smt-module-card {
+    background: #ffffff;
+    padding: 26px 22px;
+    border-radius: 16px;
+    border: 1px solid #e5e5ec;
+    text-align: center;
+    transition: all .25s ease;
+    box-shadow:
+        0 3px 8px rgba(0,0,0,0.05),
+        0 6px 16px rgba(0,0,0,0.07);
+    position: relative;
+}
+
+.smt-module-card:hover {
+    box-shadow:
+        0 6px 16px rgba(0,0,0,0.09),
+        0 12px 24px rgba(0,0,0,0.10);
+    border-color: #ccccdd;
+}
+
+.smt-module-card.active {
+    border-color: #5e5df0;
+}
+
+.smt-module-icon {
+    font-size: 42px;
+    color: #5e5df0;
+    margin-bottom: 12px;
+}
+
+.smt-module-title {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.smt-module-desc {
+    font-size: 13px;
+    color: #666;
+    min-height: 40px;
+    margin-bottom: 20px;
+}
+
+.smt-module-header {
+    background: linear-gradient(135deg, #4e8cff, #7aa9ff);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow:
+        0 4px 12px rgba(78,140,255,0.25),
+        0 10px 24px rgba(78,140,255,0.25);
+}
+
+.smt-module-header .smt-card-desc {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.smt-card {
+    border-radius: 16px;
+    border: 1px solid #e5e5ec;
+    padding: 26px 28px;
+	margin-bottom: 15px;
+    box-shadow:
+        0 3px 8px rgba(0,0,0,0.05),
+        0 6px 16px rgba(0,0,0,0.07);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.smt-card:hover {
+    border-color: #c9c9d1;
+    box-shadow:
+        0 2px 6px rgba(0,0,0,0.08),
+        0 6px 16px rgba(0,0,0,0.10);
+}
+
+.smt-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.smt-card-title h3 {
+    margin: 0 0 14px 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.smt-card .description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+/* ===================================================================
+   SHARED SETTINGS LAYOUT
+=================================================================== */
+
+.smt-settings-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 26px;
+    margin-top: 24px;
+}
+
+@media (max-width: 1100px) {
+    .smt-settings-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.smt-settings-nav {
+    padding: 16px 0;
+    align-self: start;
+}
+
+.smt-settings-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.smt-settings-nav li {
+    margin: 0;
+}
+
+.smt-settings-nav a {
+    display: block;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+    border-left: 4px solid transparent;
+}
+
+.smt-settings-nav a:hover {
+    background: #f3f4fb;
+}
+
+.smt-settings-nav a.active {
+    background: #eef0ff;
+    border-left-color: #5e5df0;
+    color: #5e5df0;
+    font-weight: 600;
+}
+
+.smt-settings-content {
+    min-height: 400px;
+}
+
+.smt-settings-tab {
+    display: none;
+}
+
+.smt-settings-tab.active {
+    display: block;
+}
+
+/* ===================================================================
+   SHARED FORM ROWS / ACTIONS
+=================================================================== */
+
+.smt-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.smt-actions,
+.smt-settings-actions,
+.smt-ac-save-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e2ea;
+}
+
+.smt-settings-actions {
+    justify-content: center;
+}
+
+.smt-save-feedback,
+.smt-nl-send-status,
+.smt-rw-msg,
+.smt-rp-feedback,
+#smt-translit-save-status,
+#smt-translit-convert-status {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.smt-save-feedback.success,
+.smt-nl-send-status.success,
+.smt-rw-msg-success,
+.smt-rp-feedback.success {
+    color: #1a7e38;
+}
+
+.smt-save-feedback.error,
+.smt-nl-send-status.error,
+.smt-rw-msg-error,
+.smt-rp-feedback.error {
+    color: #c62828;
+}
+
+.smt-field.smt-field-inline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.smt-field.smt-field-inline label {
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+.smt-field.smt-field-inline .description {
+    font-size: 13px;
+    color: #667085;
+}
+
+.smt-checkbox-row {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.smt-checkbox-row input[type="checkbox"],
+.smt-checkbox-row input[type="radio"] {
+    margin-right: 8px;
+}
+
+.smt-wrap input[type="checkbox"],
+.smt-wrap input[type="radio"],
+.smt-wrap input[type="range"] {
+    accent-color: #5e5df0;
+}
+
+.smt-nl-role-cb {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    padding: 8px 12px;
+    border: 1px solid #e5e5ec;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.smt-nl-role-cb:hover {
+    background: #f3f4fb;
+    border-color: #c0c0e8;
+}
+
+.smt-nl-role-cb input {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* ===================================================================
+   SHARED ADMIN BUTTONS
+=================================================================== */
+
+.smt-wrap :where(.button, button.button, input.button, a.button, .button-primary, .button-secondary) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px !important;
+    padding: 6px 14px;
+    border-radius: 7px !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    text-shadow: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.smt-wrap :where(.button:not(.button-primary), .button-secondary, button.button:not(.button-primary), a.button:not(.button-primary)) {
+    background: #ffffff;
+    border: 1px solid #cfd4dc;
+    color: #344054;
+}
+
+.smt-wrap :where(.button:not(.button-primary), .button-secondary, button.button:not(.button-primary), a.button:not(.button-primary)):hover {
+    background: #f8fafc;
+    border-color: #98a2b3;
+    color: #1d2939;
+}
+
+.smt-wrap .button.button-primary,
+.smt-wrap button.button.button-primary,
+.smt-wrap input.button.button-primary,
+.smt-wrap a.button.button-primary,
+.smt-wrap .smt-save-btn,
+.smt-wrap .smt-social-save,
+.smt-wrap .smt-wl-save-btn,
+.smt-wrap .smt-ac-save-settings,
+.smt-wrap .smt-ac-save-reminders,
+.smt-wrap .smt-nl-send-btn,
+.smt-wrap .gdi-run-btn,
+.smt-wrap #gdi-add-profile,
+.smt-wrap #smt-discounts-add-profile,
+.smt-wrap #smt-promo-add-profile,
+.smt-wrap #smt-rp-add-btn,
+.smt-wrap #smt-rp-save-btn,
+.smt-wrap #smttool_ajax_save,
+.smt-wrap #smt-svg-registry-save,
+.smt-wrap #smt-translit-convert-btn,
+.smt-wrap #smt-translit-test-btn,
+.smt-wrap #smt-translit-rollback-btn {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #ffffff;
+}
+
+.smt-wrap .button.button-primary:hover,
+.smt-wrap button.button.button-primary:hover,
+.smt-wrap input.button.button-primary:hover,
+.smt-wrap a.button.button-primary:hover,
+.smt-wrap .smt-save-btn:hover,
+.smt-wrap .smt-social-save:hover,
+.smt-wrap .smt-wl-save-btn:hover,
+.smt-wrap .smt-ac-save-settings:hover,
+.smt-wrap .smt-ac-save-reminders:hover,
+.smt-wrap .smt-nl-send-btn:hover,
+.smt-wrap .gdi-run-btn:hover,
+.smt-wrap #gdi-add-profile:hover,
+.smt-wrap #smt-discounts-add-profile:hover,
+.smt-wrap #smt-promo-add-profile:hover,
+.smt-wrap #smt-rp-add-btn:hover,
+.smt-wrap #smt-rp-save-btn:hover,
+.smt-wrap #smttool_ajax_save:hover,
+.smt-wrap #smt-svg-registry-save:hover,
+.smt-wrap #smt-translit-convert-btn:hover,
+.smt-wrap #smt-translit-test-btn:hover,
+.smt-wrap #smt-translit-rollback-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+}
+
+.smt-wrap .smt-danger-btn,
+.smt-wrap .button-link-delete,
+.smt-wrap .smt-ac-delete-btn,
+.smt-wrap .smt-ac-remove-reminder,
+.smt-wrap .gdi-delete-btn,
+.smt-wrap .smt-discounts-delete,
+.smt-wrap .smt-discounts-remove-rule,
+.smt-wrap .smt-ul-remove-level,
+.smt-wrap .smt-promo-remove-row,
+.smt-wrap .smt-rp-delete-btn,
+.smt-wrap .smt-rp-remove-role-btn,
+.smt-wrap .smt-cf-delete-btn,
+.smt-wrap .smt-remove-svg-item,
+.smt-wrap .smt-cta-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: #ffffff;
+    border: 1px solid #fda29b;
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    text-shadow: none;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.smt-wrap .smt-danger-btn:hover,
+.smt-wrap .button-link-delete:hover,
+.smt-wrap .smt-ac-delete-btn:hover,
+.smt-wrap .smt-ac-remove-reminder:hover,
+.smt-wrap .gdi-delete-btn:hover,
+.smt-wrap .smt-discounts-delete:hover,
+.smt-wrap .smt-discounts-remove-rule:hover,
+.smt-wrap .smt-ul-remove-level:hover,
+.smt-wrap .smt-promo-remove-row:hover,
+.smt-wrap .smt-rp-delete-btn:hover,
+.smt-wrap .smt-rp-remove-role-btn:hover,
+.smt-wrap .smt-cf-delete-btn:hover,
+.smt-wrap .smt-remove-svg-item:hover,
+.smt-wrap .smt-cta-remove:hover {
+    background: #fef3f2;
+    border-color: #f97066;
+    color: #7a271a;
+    text-decoration: none;
+}
+
+.smt-wrap :where(.button:disabled, .button.disabled, .button[aria-disabled="true"]) {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.smt-wrap :where(.button.button-small, .button.small, .smt-ac-page-btn) {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.smt-wrap .smt-save-btn,
+.smt-wrap .smt-social-save,
+.smt-wrap .smt-wl-save-btn,
+.smt-wrap .smt-ac-save-settings,
+.smt-wrap .smt-ac-save-reminders,
+.smt-wrap .smt-nl-send-btn,
+.smt-wrap #smt-rp-save-btn,
+.smt-wrap #smt-discounts-save,
+.smt-wrap #smt-discounts-cancel,
+.smt-wrap #smt-promo-save,
+.smt-wrap #smt-promo-cancel,
+.smt-wrap #smt-ul-save,
+.smt-wrap #smt-promo-save-badge,
+.smt-wrap #smttool_ajax_save,
+.smt-wrap #smt-svg-registry-save {
+    min-width: 180px;
+    min-height: 40px;
+    padding: 8px 20px;
+}
+
+.smt-wrap .smt-edit-btn,
+.smt-wrap .gdi-edit-btn {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+.smt-wrap .smt-edit-btn:hover,
+.smt-wrap .gdi-edit-btn:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #1e40af;
+}
+
+.smt-wrap .smt-accent-btn,
+.smt-wrap .smt-nl-ph-btn,
+.smt-wrap .smt-add-svg-item,
+.smt-wrap #smt-discounts-add-rule,
+.smt-wrap #smt-promo-add-condition,
+.smt-wrap #smt-promo-add-reward-row,
+.smt-wrap #smt-ul-add-level,
+.smt-wrap #smt-discounts-cancel,
+.smt-wrap #smt-promo-cancel {
+    background: #eef4ff;
+    border-color: #b2ccff;
+    color: #175cd3;
+}
+
+.smt-wrap .smt-accent-btn:hover,
+.smt-wrap .smt-nl-ph-btn:hover,
+.smt-wrap .smt-add-svg-item:hover,
+.smt-wrap #smt-discounts-add-rule:hover,
+.smt-wrap #smt-promo-add-condition:hover,
+.smt-wrap #smt-promo-add-reward-row:hover,
+.smt-wrap #smt-ul-add-level:hover,
+.smt-wrap #smt-discounts-cancel:hover,
+.smt-wrap #smt-promo-cancel:hover {
+    background: #d1e0ff;
+    border-color: #84adff;
+    color: #1849a9;
+}
+
+.smt-wrap .smt-nl-ph-btn {
+    min-height: 28px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.smt-wrap .smt-add-svg-item {
+    padding: 8px 18px;
+}
+
+.smt-wrap .smt-ac-page-btn {
+    background: #f4f4fb;
+    border: 1px solid #d0d0e8;
+    color: #5e5df0;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.smt-wrap .smt-ac-page-btn:hover {
+    background: #e4e4fc;
+}
+
+.smt-wrap .smt-ac-page-btn:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+/* ===================================================================
+   CONTROLS (TOGGLE + STATUS + OPEN BUTTON)
+=================================================================== */
+
+.smt-module-controls {
+    margin-top: 10px;
+}
+
+.smt-module-status {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===================================================================
+   PREMIUM TOGGLE (iOS STYLE)
+=================================================================== */
+
+.smt-toggle {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.smt-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.smt-toggle span {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 24px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: .3s;
+}
+
+.smt-toggle span:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.smt-toggle input:checked + span {
+    background-color: #5e5df0;
+}
+
+.smt-toggle input:checked + span:before {
+    transform: translateX(22px);
+}
+
+/* ===================================================================
+   SHARED SWITCH ROWS
+=================================================================== */
+
+.smt-toggle-row,
+.smt-inline-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid #e7e7ea;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05), 0 6px 16px rgba(0,0,0,0.06);
+    margin: 12px 0;
+}
+
+.smt-inline-switch-row {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.smt-toggle-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.smt-toggle-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.smt-toggle-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: #667085;
+}
+
+.smt-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 30px;
+    flex: 0 0 auto;
+    cursor: pointer;
+    user-select: none;
+}
+
+.smt-switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.smt-switch-ui {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #e9edf5;
+    border: 1px solid #d7dbe6;
+    transition: all .2s ease;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.06);
+}
+
+.smt-switch-ui::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    transition: all .2s ease;
+    transform: translateX(0);
+}
+
+.smt-switch input:checked + .smt-switch-ui {
+    background: linear-gradient(90deg, #4e8cff, #7aa9ff);
+    border-color: #4e8cff;
+    box-shadow: 0 4px 12px rgba(78,140,255,0.25), 0 10px 24px rgba(78,140,255,0.25);
+}
+
+.smt-switch input:checked + .smt-switch-ui::after {
+    transform: translateX(22px);
+}
+
+.smt-switch input:focus-visible + .smt-switch-ui {
+    box-shadow: 0 0 0 3px rgba(78,140,255,0.18);
+}
+
+.smt-switch input:disabled + .smt-switch-ui {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.smt-switch input:disabled {
+    cursor: not-allowed;
+}
+
+/* ===================================================================
+   SHARED MODALS / SPINNERS
+=================================================================== */
+
+.smt-modal,
+.gdi-modal,
+.smt-rewards-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(22, 22, 31, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.smt-modal-inner,
+.gdi-modal-inner,
+.smt-rewards-modal-box {
+    background: #ffffff;
+    width: 620px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 32px 36px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12), 0 18px 38px rgba(0,0,0,0.20);
+    animation: smtModalShow 0.25s ease;
+}
+
+.smt-modal-inner h2,
+.gdi-modal-inner h2,
+.smt-rewards-modal-box h3 {
+    margin-top: 0;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.smt-modal-footer,
+.gdi-modal-footer {
+    margin-top: 24px;
+    text-align: right;
+}
+
+.smt-wrap .smt-modal-footer button,
+.smt-wrap .gdi-modal-footer button {
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.smt-modal.loading {
+    pointer-events: none;
+    filter: blur(1px);
+}
+
+.smt-save-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: smtSpin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+@keyframes smtSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes smtModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===================================================================
+   OPEN BUTTON
+=================================================================== */
+
+.smt-wrap .smt-open-btn {
+    margin-top: 8px;
+    display: inline-block;
+    border-radius: 8px;
+}
+
+/* Loading overlay */
+
+.smt-module-card.smt-loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Notices */
+
+.smt-notice {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 16px;
+    color: #fff;
+    border-radius: 5px;
+    z-index: 99999;
+    font-size: 14px;
+}
+
+.smt-success { background: #4CAF50; }
+.smt-error   { background: #e53935; }
+.smt-warning { background: #FF9800; }

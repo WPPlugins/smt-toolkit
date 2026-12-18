@@ -1,0 +1,13 @@
+.smttool-payment-operations { min-width: 0; }
+.smttool-payment-operations p { margin: 8px 0; }
+.smttool-payment-operations h4 { margin: 0 0 8px; }
+.smttool-payment-operations label { display: block; }
+.smttool-payment-operations input[type="text"] { box-sizing: border-box; width: 100%; margin-top: 4px; }
+.smttool-payment-operations .smttool-bank-action { width: 100%; height: auto; padding: 5px 8px; white-space: normal; line-height: 1.5; }
+.smttool-payment-section { border-top: 1px solid #dcdcde; margin-top: 12px; padding-top: 12px; }
+.smttool-payment-help { color: #646970; font-size: 12px; }
+.smttool-payment-help summary { cursor: pointer; }
+.smttool-payment-operations code { overflow-wrap: anywhere; font-size: 11px; }
+.smttool-bank-confirmation { border-left: 3px solid #dba617; padding-left: 8px; }
+.smttool-payment-result:empty { display: none; }
+.smttool-payment-result { overflow-wrap: anywhere; }

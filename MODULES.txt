@@ -1,0 +1,353 @@
+SMT Toolkit module guide
+
+
+**SMT Toolkit for WooCommerce** is a modular automation and management toolkit designed for WooCommerce-based stores.
+
+The plugin provides a collection of independent modules that can be enabled or disabled as needed, allowing store owners to build flexible workflows without unnecessary features or performance overhead.
+
+SMT Toolkit focuses on automation, data consistency, and repeatable processes - especially for stores that rely on bulk imports, scheduled updates, and advanced pricing logic.
+
+### Available Modules
+
+= Monopay and LiqPay =
+
+Optional, independent hosted-payment modules. Enable each in Modules, then configure its credentials under WooCommerce > Settings > Payments. Both are disabled by default. Classic checkout and a Checkout Block adapter are included.
+
+Bank-confirmed payments use WooCommerce payment_complete(), transaction ID and paid date; successful orders move to Processing. Failure status is configurable as Pending payment or On hold. Intermediate bank checks are not treated as payment. Signed callbacks are reconciled against the current bank status; duplicate notifications do not duplicate payment notes. Scheduled rechecks and the order action "Перевірити оплату в банку (SMT)" are included for both providers.
+
+Finish outstanding transactions in the old gateway before disabling its plugin and switching. Existing pending payments are not migrated. Do not disable the new SMT module while it still has outstanding payments: callbacks and scheduled checks require the module. Configure keys manually and test your bank account before production use. LiqPay supports API 7/SHA3-256 and an explicit API 3/SHA-1 compatibility option; do not change keys/version during open payments. Sandbox responses do not fulfil live orders.
+
+The order admin panel includes manager-confirmed full/partial refunds by amount, bank receipts and closing an unpaid payment attempt. Refunds are NEVER initiated by an order status change. Pending/unknown refund outcomes block a new request; retries check status without resending money instructions. WooCommerce refund accounting occurs only after confirmation. Amount-only refunds do not restock products or allocate item/tax quantities; review those separately. Do not mix manual WooCommerce refunds or bank-cabinet refunds with a pending SMT operation.
+
+Monopay confirms refunds using cancelList/extRef and downloads PDF receipts. LiqPay sends receipts only to the authenticated manager's profile email (the customer address is never used). The documented ticket API returns only a delivery result, not a PDF/download URL. Its accepted refund may wait for future funds: when a response/status cannot unambiguously establish completion (especially a partial refund after timeout), a manager must verify the outcome in the bank cabinet and enter evidence before recording completion or final rejection. No blind retry is performed.
+
+Monopay closes unpaid invoices through its remove API. LiqPay uses signed checkout forms, not invoice_send: closing blocks the local form immediately, but an already opened bank page may remain payable. Replacement payments stay blocked until expiry/bank status proves the previous attempt inactive. The module does not misuse invoice_cancel for checkout forms.
+
+No National Cashback, fiscalization, saved cards or subscriptions. Payment creation timeouts deliberately block a second invoice until the bank outcome is established. Background checks depend on working WP-Cron. Period-wide reconciliation belongs in the CRM; it is not added to the website. Standard WooCommerce payment fields remain available to CRM consumers; no custom CRM field mapping is added.
+
+= Product Feeds =
+
+Enable Product Feeds in Modules, then turn on publishing in General and save. Feed status shows the public link for Oberemo, Hotline, E-Katalog and Price.ua after the first successful build. The YML catalog is served as uploads/smt-feeds/products.xml. After upgrading, use the new .xml URL in each aggregator. Check the URL and sample offers with each platform before launch.
+
+The feed uses UAH shop prices, stable WooCommerce IDs, product brands, categories, GTIN and optional manufacturer codes from _mpn. Each fully specified variation has its own offer. Public sale prices apply even when displaying the previous price is disabled. Keep the stock filter enabled for Hotline because it interprets unavailable YML offers as backorders.
+
+Category filters include subcategories. Excluding a parent product excludes its variations. The status page lists skip counts and up to five example IDs per reason. Validate checks the local XML, required offer fields, product and image URLs, and GTIN check digits. A drop of at least 50% in offer count raises a warning without blocking a legitimate sell-out. Regenerate queues a background build.
+
+WP-Cron checks hourly for catalog changes and refreshes the file at least once per day when scheduled jobs run on time. WooCommerce Action Scheduler processes follow-up batches of 100 records. PHP XMLWriter and XMLReader are required. A failed build leaves the last successful file in place. Disabling publication or the module removes the public file.
+
+= CRM Integration =
+
+Optional connection for CRM Truffle. Disabled by default. Authenticated read and narrowly scoped write endpoints support catalog exchange and order synchronization; configuration stays in CRM.
+
+- Enable or disable access using the standard Modules switch; the module tab guides service-account setup.
+- Authenticated health check and paginated export of applied discount memberships and product SKUs.
+- Paginated customer export (strict customer role only), contacts and nullable loyalty data using existing site engines; no passwords or arbitrary user metadata.
+- Product/variation catalog export includes drafts and private products. Dedicated write endpoints update mapped existing products and synchronize CRM orders, including their stock effects. They do not grant general WooCommerce administration access.
+- Discount-membership exports read the existing marker without rerunning discount rules. Write operations use separate authenticated endpoints with validation and conflict checks.
+- Automatically creates the CRM Service Account role (`read`, `smttool_crm_read`, `smttool_crm_write`). Use a dedicated user with this role, not Administrator or Shop Manager.
+- Requires WooCommerce and a WordPress Application Password over HTTPS. Discount exports also require Discount Engine.
+- Synchronization settings and mappings belong to CRM and its private server gateway, not this module.
+- Disabling the module removes its API routes. Existing credentials are not deleted, but no longer grant module access.
+
+This release does not provide full bidirectional synchronization or promotion exports. The module makes no outgoing requests and sends no telemetry; an explicitly configured CRM gateway retrieves data from the site.
+
+Setup guide: `includes/modules/crm-integration/README.txt`.
+
+---
+
+= Google Drive Importer =
+
+Import products, images, and updates directly from Google Drive using CSV files.
+
+Features:
+- Import products and images from Google Drive folders
+- Batch processing with progress tracking
+- Detailed logs and safety checks
+- Update rules for existing products
+- Optional cron-based automation
+
+**Setup note:**
+To use this module, you must create a Google Cloud project, enable the Drive API and obtain an API key. Source folders and files must be accessible through the Drive API without an OAuth user session.
+
+Official documentation:
+https://developers.google.com/drive/api/guides/enable-drive-api
+
+**Automation:**
+For scheduled or unattended imports, a WordPress cron task is required.
+
+If a required image cannot be imported, the log identifies the failed row and the next scheduled run can retry the same CSV. Replacement images are staged before the old images are detached. Photos still used by another product or variation are kept.
+
+---
+
+= CSV File Structure =
+
+The importer uses CSV files to create or update products.
+
+**Required fields:**
+- `id` **or** `sku` (at least one is required)
+
+**Optional fields:**
+- `type`
+- `barcode`
+- `short_description`
+- `description`
+- `sale_start`
+- `sale_end`
+- `in_stock`
+- `price`
+- `sale_price`
+- `categories`
+- `tags`
+- custom meta fields (any column name will be treated as a meta key)
+- `images` (`image` and `photo` remain supported aliases)
+- `image_alt` (use `|` to separate values for multiple images)
+- `image_caption` (use `|` to separate values for multiple images)
+- `image_description` (use `|` to separate values for multiple images)
+- `alt_text` (legacy alias for image alt text; comma-separated)
+Custom meta fields are stored as product meta keys without overwriting protected WooCommerce core fields.
+
+The CSV structure is flexible. Only the required identifier field must be present.
+All other fields are optional and processed only if provided.
+
+---
+
+= Discount Engine =
+
+Create flexible discount profiles with conditions, priorities, schedules, and visual indicators.
+
+Features:
+- Rule-based discount profiles
+- Support for scheduled discounts
+- Priority handling and conflict resolution
+- Customizable discount badges
+- Cron-based recalculation support
+
+**Automation:**
+Use the Status switch in either profile table to enable or disable a saved discount or promo without editing its rules. Enabled profiles still follow their schedules. After the last window, extend the end date before re-enabling the profile. Promos without an end date remain enabled until switched off.
+
+WP-Cron applies scheduled price changes, disables expired profiles and checks missed expirations at local midnight. Disabling Discount Engine restores prices in background batches of up to 200 products. Keep WP-Cron running until cleanup finishes. Deactivating the entire plugin processes remaining batches during deactivation.
+
+Discount schedules use the store's time zone. For example, a daily 22:00–02:00 window ends the following morning. Price and stock conditions follow the saved AND/OR order in both the storefront and CRM promotion exports.
+
+**Theme compatibility note:**
+To replace the default sale badge, the theme must include a `span.onsale` element (the wrapper does not matter, but the `onsale` class must be present).
+
+---
+
+= Transliteration =
+
+Automatically transliterate non-Latin product URLs and filenames.
+
+Features:
+- URL and filename transliteration
+- Custom rule editor
+- Testing and preview tools
+- Bulk conversion and rollback support
+
+**Language support:**
+Predefined rules are included for:
+- Ukrainian
+- Russian
+- Bulgarian
+
+For other languages, custom transliteration rules can be added manually.
+
+This module does not require cron configuration.
+
+---
+
+= Store Settings =
+
+The Store Settings module centralizes WooCommerce configuration in one place - no need to edit theme files or functions.php.
+
+Shop > Out of stock products has two independent switches, both off by default.
+One adds noindex to the product page while its WooCommerce stock status is outofstock.
+The other removes the product from the XML sitemap. Products available on backorder
+remain eligible. Variable products follow the stock status of the parent product.
+After restocking, the site's existing robots and sitemap settings apply again.
+The module integrates with Rank Math (including the PRO stock-status filter) and
+the WordPress core robots and sitemap APIs. Refresh any external page or CDN cache
+after changing these switches if it still serves the previous HTML or XML.
+
+Customization provides optional Halloween (October 31), Christmas (December 25),
+Orthodox Easter (calculated annually), Ukraine Independence Day (August 24), and
+International Women's Day (March 8) decorations. Each holiday has its own switch
+and 0-90 day before/after window, including the holiday itself. All are off by default.
+The site timezone determines the inclusive dates. The closest holiday wins overlaps.
+
+In Store Configuration > Customization > Christmas, choose a Christmas style.
+Automatic is the default for new and existing settings. It shows Luxury (Silk Ribbon)
+through December 25 and switches to Fashion (Pearl & Gold) at midnight on December 26
+in the store timezone, including on open pages. Either style can be fixed for the
+entire period. The switch respects the saved end date. With zero days after Christmas,
+Automatic only shows Silk Ribbon. Set 7 days after Christmas to include January 1.
+
+After page load and a scroll or click, the browser checks dates and dismissal locally.
+Only the active holiday loads the local script, isolated stylesheet and one WebP
+containing both ornaments. The automatic change loads the second WebP when needed.
+There are no polling requests or external services. CSS animates the ornaments,
+snow and occasional gold highlights. Christmas uses 10 particles with a fine pointer
+and 5 on touch devices. Each style has a matching desktop cursor. Touch devices keep
+their normal cursor and reduced motion retains static decorations only. The close
+button hides the entire holiday for the tab session, including both Christmas styles.
+Clear page caches after changing these settings. Source for the church calendar:
+https://www.pomisna.info/wp-content/uploads/2026/02/kalendar_2026.pdf
+
+It allows you to safely manage store behavior, performance tweaks, product badges, and Classic checkout fields through a clean admin interface.
+
+**Key Features**
+- Disable unused frontend scripts and styles
+- Add context-based inline CSS and JavaScript
+- Clean up unnecessary WordPress and WooCommerce head output
+- Configure product badges (Sale, New, Sold Out, Featured, Best Seller)
+- Customize Classic WooCommerce checkout fields
+- Define custom product fields with tab display support
+
+Checkout customization works with Classic WooCommerce checkout (shortcode).
+Blocks checkout is automatically detected.
+
+---
+
+= Ajax Archive Engine =
+
+AJAX-powered WooCommerce archive system with:
+- AJAX pagination
+- AJAX sorting
+- Lazy-loaded filters sidebar
+- Clean URL handling
+- History (back/forward) state support
+- Mobile-first optimized behavior
+
+---
+
+= Centralized SVG Registry =
+
+Secure SVG management module:
+- Centralized SVG storage
+- Sanitized SVG processing
+- Automatic CSS generation
+- Base64 background rendering
+- Hash-based file versioning
+- Automatic cleanup of old files
+- Security-hardened SVG sanitizer
+
+---
+
+= Role-Based Pricing =
+
+Assign custom prices or percentage discounts based on the customer's WordPress user role.
+
+Features:
+- Per-role price overrides (fixed price or percentage discount)
+- Works with simple and variable products
+- Role-specific prices visible only to the matching role
+- Per-product manual price override via product edit screen
+- Fully integrated with WooCommerce cart and checkout totals
+- Compatible with WooCommerce price display hooks
+
+**Setup note:**
+Role configurations are managed globally from the plugin settings.
+Per-product price overrides are set directly on each product's edit screen.
+
+---
+
+= AI Search =
+
+Smart product search powered by OpenAI intent parsing and optional embeddings. Customers find products by intent and natural-language queries, not just exact keywords.
+
+Features:
+- OpenAI-backed intent parsing for natural-language queries
+- Optional OpenAI-backed embeddings index (built incrementally in the background)
+- Live drop-down with brand, attribute and price chips
+- Quick-view + add-to-cart directly from results
+- Configurable result count, image size and ranking
+- Rate limiting (burst, per-minute, per-hour, global hourly cap)
+- Index status dashboard with manual rebuild and per-product diagnostics
+- Works with simple and variable products
+
+**Setup note:**
+An OpenAI API key is required for AI parsing and embeddings. Index build is throttled and can be paused.
+
+Large semantic searches scan the index in batches. A later search for the same phrase can continue an unfinished scan. Stock updates refresh product availability while retaining the cached phrase vector and ranking.
+
+---
+
+= Wishlist =
+
+Personal wishlists with shareable links and multi-list support.
+
+Features:
+- One default list plus user-created named lists
+- Guest wishlists merge into the user account after login
+- Shareable public link per list (read-only by default)
+- AJAX add/remove without page reload
+- Wishlist counter in header (theme-friendly via hooks and helper functions)
+- Quick-view and add-to-cart from the wishlist modal
+- Optional auto-cleanup of old guest sessions
+
+---
+
+= Rewards / Loyalty Points =
+
+Points-based rewards programme. Customers earn points on completed orders and use them as partial payment on future purchases.
+
+Features:
+- Per-role or per-user-level earn rate (integrates with Discount user levels)
+- Configurable bonus-payment cap as a percentage of the cart total
+- Auto-actions: registration bonus, review bonus, birthday gift, level-up bonus
+- If a customer's balance is temporarily locked, WP-Cron retries the birthday credit for its original date. Repeated attempts credit the bonus once per year.
+- Popup + email notifications (rate-limited, branded via Newsletter settings)
+- Refund-aware: points reverse on cancel/refund and re-credit on subsequent re-completion
+- Points history with paginated load-more
+- Opt-in/opt-out toggle on the customer's account page
+- Optional self-hosted "do not load module CSS" switch for themed stores
+
+---
+
+= Abandon Cart =
+
+Recover sales from carts that customers leave behind.
+
+Features:
+- Tracks logged-in and guest carts (via email capture on checkout)
+- Configurable reminder schedule (multiple stages)
+- Branded reminder emails (template shared with Newsletter / Rewards)
+- Rate-limited send queue with admin dashboard and per-cart audit
+- One-click cart restore link (token-protected)
+- Auto-prune of recovered or aged-out carts
+
+---
+
+= Newsletter =
+
+Lightweight newsletter system: subscriber list, campaign composer and email branding.
+
+Features:
+- Subscriber list with import / export and bulk actions
+- Visual template with logo, From-name/address and footer (shared by all modules)
+- Composer with token replacement (`{first_name}`, `{site_name}`, etc.)
+- Per-hour send cap and queue worker (cron-based)
+- Unsubscribe handling with one-click token link
+- Bounce/error logging
+- Integration hook so other modules (Rewards, Abandon Cart) re-use the same branding
+
+---
+
+= Social =
+
+Social touchpoints in a single module: share buttons, login providers and a floating contact CTA.
+
+Features:
+- Share buttons (Facebook, X/Twitter, Telegram, Viber, copy-link)
+- Social login (Google and Facebook) with token validation
+- Floating CTA dock with Phone / Telegram / Viber / WhatsApp / Instagram / Messenger channels
+- Per-channel labels (translatable)
+- Hover-to-reveal label on desktop, full label on mobile
+- Theme-friendly: every block is exposed via shortcode or hook
+
+---
+
+### Modular Architecture
+
+Each module operates independently and can be enabled or disabled at any time.
+This allows you to use only the functionality you need while keeping the system lightweight and predictable.

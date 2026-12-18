@@ -1,0 +1,351 @@
+SMT Toolkit for WooCommerce
+Changelog archive through 1.7.1
+
+= 1.7.1 =
+* Prevent CRM changes while a bank payment attempt remains unresolved and require a refund workflow for paid order cancellations.
+* Match CRM refunds against individual paid and gift lines, cap refunds at their remaining values, and share points-funding validation with payment gateways.
+* Handle retryable LiqPay failures without treating the original payment link as closed.
+* Apply consistent product visibility and API limits in AI Search; coalesce catalog cache invalidation.
+* Report successful, skipped and failed CSV rows and allow failed imports to retry. CSV cache protection is unchanged.
+* Include media attachments in bulk transliteration, preserve existing image URLs and use authenticated rollback downloads.
+* Refresh Instagram feeds in the background and prioritize Discount Engine, Newsletter, Rewards and Abandon Cart in the admin.
+
+= 1.7.0 =
+* Document narrowly scoped Plugin Check exceptions for CRM pricing and refund errors returned as REST JSON, preserving original SKU values.
+
+= 1.6.12 =
+* Prioritize direct SKU and product-title matches over automatic segment exclusions while preserving filters for general searches.
+* Support partial variation SKU lookup, deduplicate parent products and prevent unrelated semantic results for product codes.
+* Refresh search cache keys without requiring catalog reindexing.
+
+= 1.6.11 =
+* Prevent points-redemption validation from incorrectly completing unpaid orders; validate funding explicitly before checkout payment and pay-order retries.
+* Send LiqPay receipts to the authenticated manager instead of the customer; retain Monopay PDF downloads.
+* Prepare database identifiers and savepoints; document necessary transactional and uncached queries for Plugin Check.
+* Share parent product photos across variations; keep each variation image as its main photo and inherit only the parent gallery.
+
+= 1.6.10 =
+* Complete CRM synchronization recovery tests, including shared payment locks, failed saves, rollback and safe retries.
+* Protect orders with redeemed points from total rewrites and fund points discounts again when a reversed order is re-completed.
+* Stop newsletter delivery when its progress checkpoint cannot be saved.
+* Verify payment confirmation after CRM fulfillment without repeating fulfillment hooks; refresh integration documentation and release checks.
+
+= 1.6.9 =
+* Add optional seasonal Customization with five holidays, per-holiday date windows, interaction-only assets, accessible motion controls and local SVG artwork.
+* Embed four minified small scripts directly in PHP and remove their standalone JS files.
+* Rename CRM documentation to README.txt and update Ukrainian translations.
+
+= 1.6.8 =
+* Fix bank confirmation after CRM fulfillment and protect order synchronization with transactions and shared locks.
+* Make rewards ledger/balance updates transactional, deduplicate automatic awards, and reject unfunded points payments.
+* Preserve newsletter recipients at rate limits; checkpoint deliveries and recover interrupted queues conservatively.
+* Cache search identities instead of customer prices; refresh current product data and invalidate catalog searches.
+* Add database-backed request limits, complete Nova Poshta warehouse pagination, and bounded background processing.
+* Optimize CSV continuation and discount cursors; refactor module responsibilities and inline small scripts.
+* Add shared request timeouts, safe nonce refresh, module failure notices, and updated Ukrainian messages.
+
+= 1.6.7 =
+* CRM: exchange the mapped product brand by name using WooCommerce product_brand; reject ambiguous multi-brand writes and unsupported variation brands.
+
+= 1.6.6 =
+* CRM: mapped updates for existing product content, prices and stock through a restricted endpoint with revision checks and retry handling.
+* CRM: dedicated service write capability and updated connection instructions.
+
+= 1.6.5 =
+* Moved bank operations into a compact order sidebar box for legacy and HPOS orders.
+* Separated payment receipts from refund controls and added scoped admin styles.
+
+= 1.6.4 =
+* FIX: Escape translated payment-operation exception messages.
+* UPDATED: Document narrowly scoped SQL and direct AI integration exceptions for code review.
+* UPDATED: Shorten the directory description and upgrade notices; preserve full module documentation in MODULES.txt.
+
+= 1.6.3 =
+* NEW: Optional Monopay and LiqPay modules with signed notifications, authoritative status reconciliation, manual order recheck and bounded scheduled retries.
+* NEW: Manager-confirmed full/partial refunds with durable operation IDs, delayed confirmation and duplicate protection; order status changes never initiate a refund.
+* NEW: Monopay PDF receipts, LiqPay receipt email requests, and safe closing/blocking of outdated unpaid payment attempts.
+* SECURITY: Amount/currency/reference verification, per-order payment lock, duplicate-notification protection and safe failure statuses. No payment payloads or merchant secrets in logs.
+* UPDATED: Payment setup, migration guidance and audit documentation.
+
+= 1.6.2 =
+* NEW: Bounded product/variation identity export for CRM catalog reconciliation, including unpublished objects and blank SKUs for diagnostics.
+* SECURITY: Same opt-in module and read capability; no new write permissions or automatic store-data changes.
+* UPDATED: Module scope, Ukrainian translations and reconciliation deployment notes.
+
+= 1.6.1 =
+* NEW: Capability-protected customer export with stable ID pagination, strict customer-only roles and an explicit allowlist of contact/loyalty fields.
+* SECURITY: Excludes privileged and mixed-role accounts; disabled loyalty modules return unknown values rather than zeros.
+* UPDATED: CRM module scope, Ukrainian translation catalogs and customer import documentation. Existing module switch and service role remain unchanged.
+
+= 1.6.0 =
+* NEW: Optional CRM Integration module with the standard enable/disable switch and a service-account setup tab.
+* SECURITY: Automatically provisions a minimal CRM Service Account role without product, order or store-management permissions.
+* NEW: Capability-protected, read-only API for connection checks and paginated export of already-applied discount memberships.
+* SECURITY: CRM API routes load only while the module is enabled; permissions also verify the current module state.
+* IMPROVED: Module navigation and live toggle controls support connection-only modules without broken Open links.
+* UPDATED: Ukrainian translation catalogs and translated module-toggle notifications.
+
+= 1.5.3 =
+* NEW: Store Settings can hide the misleading “Free!” amount for zero-cost flat rate delivery in customer and admin emails.
+* FIXED: Hidden billing and shipping country fields now fall back to the shop country when WooCommerce leaves the customer country empty.
+
+= 1.5.2 =
+* FIXED: Nova Poshta checkout automatically tries duplicate settlement records with the same city and area when the selected record has no warehouses.
+
+= 1.5.1 =
+* COMPATIBILITY: Tested the complete plugin and all modules with WordPress 7.1 RC2 and WooCommerce 11.0.1.
+* NEW: Rewards account summary shows the active automatic ways a customer can earn more points.
+* IMPROVED: Customer-facing rewards totals now describe redeemed points as bonus payment rather than a discount.
+* HARDENED: Social OAuth callbacks validate state before handling provider errors, Mastodon publishing blocks unsafe remote URLs, and REST failures no longer expose raw exception details in debug mode.
+* FIXED: AI Search no longer requires the optional PHP mbstring extension to be installed.
+* UPDATED: External-services documentation now reflects Google Drive API-key access and all optional integrations used by the plugin.
+
+= 1.5.0 =
+* IMPROVED: Nova Poshta checkout picker keeps city area with the selected city, resolves warehouses by the correct city Ref, and uses Ukrainian UI labels.
+* FIXED: AJAX Archive brand filters now use WooCommerce's native brands query parameter and count brands as active filters.
+* FIXED: Hardened Store Settings, AI Search and Transliteration checks found during plugin audit.
+
+= 1.4.12 =
+* FIXED: Store Settings analytics exclusion check no longer calls permalink APIs before rewrite globals are available.
+
+= 1.4.11 =
+* FIXED: AJAX Archive block filters now read WooCommerce filter context from wrapper elements, restoring URL updates for checkbox filters.
+
+= 1.4.10 =
+* FIXED: Deferred analytics now respects provider enable toggles and keeps native tracking intact on excluded WooCommerce pages.
+
+= 1.4.9 =
+* NEW: Store Settings — disable selected Facebook for WooCommerce heartbeat tasks (every 5 minutes / hourly / daily) from the admin; existing WP-Cron and Action Scheduler entries for the disabled intervals are removed automatically.
+* IMPROVED: Native analytics suppression rewritten — Google tracking is now disabled through its official opt-out filter, and Meta keeps server-side CAPI events while only the browser pixel markup is removed. Replaces the previous full-page output scrubbing for lower overhead.
+* IMPROVED: Deferred tracker now skips AJAX, REST, cron and feed requests, and the Meta scrub runs only on HTML responses.
+
+= 1.4.8 =
+* NEW: AI Search "Default Segment Exclusions" — hide marked attribute terms (e.g. men's / kids' products) from general results unless the query explicitly asks for them; configurable in the admin with optional default-trigger words.
+* NEW: AI Search "Implicit Segments" — marker words that add a segment filter while staying in the keyword search (e.g. "beard balm" adds the men's segment).
+* IMPROVED: AI Search combines multiple matched terms of the same attribute with AND (purpose, properties, application) or OR (hair type, skin type); an explicit "or" in the query always switches to OR.
+
+= 1.4.7 =
+* IMPROVED: AI Search now matches a query against your real attribute terms (plus the alias map) before calling OpenAI. When a query names known attributes (e.g. "kids shampoo"), results are filtered strictly by those attributes (AND) instead of a fuzzy full-text match, so unrelated products no longer leak in. Queries with no attribute match still use AI / semantic search as before.
+* IMPROVED: AI Search attribute detection now matches inflected word forms via lightweight Ukrainian/Russian stemming, so declensions (e.g. "шампуню", "маску") match their attribute term without listing every case in the alias map. The alias map is still used for translations and misspellings.
+
+= 1.4.6 =
+* FIX: Ajax Engine - filters, pagination, Quick View and AJAX add-to-cart recover from a stale security token on long-cached pages (fresh-token retry); any AJAX failure now falls back to a normal page navigation instead of a dead spinner.
+* FIX: Ajax Engine - new `smttool_ajax_archive_query_args` filter lets themes keep their main-query constraints (e.g. promotion-filtered catalogs) across AJAX pagination.
+* FIX: Store Configuration - the tracking-script scrubber now arms for Meta for WooCommerce and whenever the analytics toggles are on (it previously checked a nonexistent settings key).
+* FIX: Transliteration - the rollback CSV is written incrementally as each slug/file changes, so an interrupted bulk conversion remains fully reversible; converted posts keep 301 redirects from their old URLs via `_wp_old_slug`.
+* FIX: Role-Based Pricing - promo-priced cart items (free gifts, locked condition items) are no longer re-priced to the role price.
+* FIX: Social - the Instagram feed widget serves a stale cache instantly and refreshes in the background instead of blocking the page render on the Graph API.
+* FIX: Uninstall - the importer log directory is now removed (wrong name before) and review-bonus comment meta is cleaned up.
+* IMPROVED: Abandoned-cart tracking writes to the database at most every 5 minutes per shopper (was every page view) and is protected against duplicate records from concurrent requests; reminders go to the user's current email address.
+* IMPROVED: Concurrency hardening - module toggles, social/store-settings saves and SVG recompiles use stale-safe locks (busy saves return 409 instead of writing unprotected); mailer rate counters are atomic on object-cache hosts; cache invalidation for best-seller badges and the Instagram feed works on Redis/Memcached via versioned keys.
+* IMPROVED: Performance - wishlist pages batch-prime product caches (no more N+1 queries); promo badges are memoized per product; SVG registry no longer initialises WP_Filesystem on every front-end request.
+
+= 1.4.5 =
+* FIX: Rewards - points are now earned on the amount actually paid; redeemed points are no longer subtracted twice.
+* FIX: Rewards - review bonus is now awarded when a review is approved from the moderation queue, and is never lost if the ledger write fails.
+* FIX: Rewards - points deducted at checkout now always match the discount shown in the cart (unified cap formula).
+* FIX: Discounts - scheduled per-profile recalculation events are fully cleared when the module is disabled.
+* FIX: Discounts - the cart price column overrides the displayed price only for items discounted by this plugin; regular WooCommerce sales keep their native display.
+* FIX: Discounts - a promo reward item can no longer satisfy its own promo condition after a cart reload.
+* FIX: AI Search - the search widget recovers from a stale security token on cached pages (fetches a fresh one and retries), retries concurrent duplicate queries instead of failing, and allows retrying the same query after an error.
+* FIX: AI Search - results computed during a temporary OpenAI outage are cached for minutes instead of a week.
+* FIX: AI Search - "Re-index All" now requires embeddings to be enabled and an API key, so the progress state can no longer get stuck.
+* IMPROVED: AI Search - products that repeatedly fail to embed are deferred and retried later instead of blocking the re-index loop; index statistics count only products with a current vector.
+* IMPROVED: Performance - AI Search builds product cards only for the returned page of results; promo badges and assets are computed/loaded only when promotions are active.
+* IMPROVED: Hardened HTML escaping in the AI Search widget and atomic rate-limit counters on object-cache hosts.
+
+= 1.4.4 =
+* IMPROVED: AI Search Clarification questions are asked in the customer's own language, with an on-screen hint and the search field pre-filled for the follow-up. Strict matches constrained by a real category or attribute are no longer diluted by fallback results, and an unresolved category/attribute request can no longer fall back to an unrestricted "all products" query.
+
+= 1.4.3 =
+* IMPROVED: AI Search now fills results with relevant in-stock products first and appends unavailable products only when needed.
+* IMPROVED: Product promo blocks now show the required qualifying quantity or purchase amount.
+
+= 1.4.2 =
+* COMPLIANCE: Resolved all Plugin Check / WPCS findings - WordPress version compatibility (`Requires at least: 6.9`), i18n translators comment, `wp_parse_url()`, and trimmed upgrade-notice entries.
+* INTERNAL: Annotated intentional debug logging, cache-control constants and bounded admin queries so they pass static analysis. No behaviour change.
+
+= 1.4.1 =
+* IMPROVED: AI Search now uses OpenAI intent parsing only for longer, more meaningful queries, reducing over-narrow matches on short product searches.
+* IMPROVED: AI Search now supplements low-result structured matches with fallback/semantic results instead of stopping at a small narrow result set.
+* FIX: AI Search synonym normalization no longer recursively expands overlapping aliases.
+* UPDATED: OpenAI API disclosure now reflects both intent parsing and optional embeddings indexing.
+
+= 1.4.0 =
+* NEW: Discounts (Promo) - conditions now support a requirement by quantity OR by total amount of the qualifying items.
+* CHANGED: Discounts (Promo) - multiple conditions are now combined with AND - a qualifying product must match EVERY condition (e.g. attribute "Paint" AND category "Nook"). Multiple values inside a single condition still match with OR. Review existing multi-condition promos after upgrading, as matching changed from independent buckets to an intersection.
+* NEW: Discounts (Promo) - reward logic per profile: apply ALL rewards (AND), or let the customer choose ONE reward (OR).
+* FIX: Discounts - the global promo badge background colour now saves reliably. Input is normalised (#rgb / #rrggbb / #rrggbbaa / no-hash / surrounding whitespace) and the previously saved colour is kept instead of reverting to the default when a value cannot be parsed.
+* IMPROVED: Theme promotions page reflects the new promo model (quantity/amount requirement, AND-combined conditions, AND/OR reward presentation).
+
+= 1.3.8 =
+* IMPROVED: Discount promo notices are now quieter and more context-aware in cart and checkout, showing only relevant progress or reward actions.
+* IMPROVED: Product promo output can now be placed by themes through the `smttool_product_promo_info` action hook.
+* IMPROVED: Promo profile data uses request-scope caching and public promotions views are invalidated after discount or promo edits.
+* FIX: Promo reward AJAX now validates reward eligibility, cart availability, stock and maximum reward quantity before adding a product.
+* FIX: Promo cart/session cleanup now persists stale reward-item removals when promo conditions are no longer met.
+* FIX: Discount and promo admin saves now invalidate public promo views so theme promotion pages do not show stale offers.
+
+= 1.3.7 =
+* SECURITY: Rewards apply-points REST endpoint now uses the same per-user rate limit as the AJAX endpoint.
+* STABILITY: Newsletter send queues now use a stale-safe processing lock and persist sent recipient IDs across batches.
+* STABILITY: Google Drive Importer AJAX batches now use a per-profile lock to prevent overlapping manual imports.
+* STABILITY: AI Search embedding batches now use a stale-safe lock to prevent duplicate indexing and duplicate API calls.
+* STABILITY: Social token refresh lock now recovers automatically after interrupted cron runs.
+* IMPROVED: Threads async publish step now writes success or failure back to the post share log.
+* FIX: Module install/update failures are isolated so one module cannot break plugin boot for all enabled modules.
+
+= 1.3.6 =
+* FIX: Social Post Share (Facebook) sends the product URL as a dedicated `link` attachment again so Facebook can scrape the product OG image instead of publishing a plain text URL.
+
+= 1.3.5 =
+* CHANGED: Social Post Share (Facebook) now uses only the configured Page ID and Page Access Token; no runtime Page-token fallback or automatic refresh is attempted.
+* CHANGED: Social token refresh keeps Instagram, Threads, X, LinkedIn and Tumblr refresh handling, but skips Facebook Post Share tokens.
+
+= 1.3.4 =
+* FIX: Social token refresh - `is_due()` no longer treats `token_refresh_checked` as a "last refreshed" timestamp; a failing endpoint can no longer lock retries out for 45 days.
+* FIX: Store Settings - tracking-plugin disabler moved from `wp` priority 1 to `template_redirect` so `is_cart()/is_checkout()/is_order_received_page()/is_account_page()` are reliable; conversion tracking on checkout/thank-you pages is no longer accidentally stripped.
+* FIX: Social Post Share (Facebook) - normalize Graph API payload and logging around Page publishing.
+* IMPROVED: Social Post Share - failed or skipped provider results are now written to the PHP error log as well as the per-post share meta.
+* FIX: Social Post Share (Threads) - 60-second async delay between `/threads` creation and `/threads_publish` via `wp_schedule_single_event` to match Meta's recommended media-processing window.
+* FIX: Social Post Share (LinkedIn) - migrate from deprecated `/v2/ugcPosts` to current `/rest/posts` endpoint with `LinkedIn-Version` header.
+* FIX: Social settings save - `preserve_token_meta()` keeps `refresh_token`, `token_refreshed` and `token_expires_at` when an admin rotates the access token; only the status meta is reset so the next cron re-checks freshness.
+* FIX: Store Settings - WLW manifest 410 path check uses `parse_url($uri, PHP_URL_PATH)` before `basename()` so query strings can't trigger false positives.
+* SECURITY: Token refresh cron - per-run `add_option` lock prevents an ad-hoc trigger from racing the daily cron and double-writing the options blob.
+* SECURITY: Instagram widget - debug HTML comments are now opt-in via `?smt_ig_debug=1` so a passing admin (with WP_DEBUG enabled) never sees diagnostic strings in the page source.
+* PERFORMANCE: Store Settings - tracking-disable branch now calls `mark_uncacheable()` (defines DONOTCACHEPAGE / sends `nocache_headers()`) so a logged-in admin's "no-tracking" render is never served by page caches to logged-out visitors.
+* PERFORMANCE: Store Settings - added `script_loader_tag` last-resort filter that strips known Google / Meta tracking handles even when another plugin re-registers them after our dequeue pass.
+* IMPROVED: Social - unified Facebook Graph API version to v25.0 across post-share, Instagram widget and token refresh.
+* CLEANUP: Social module - removed dead `smttool_social_instagram_refresh` cron unschedule (the hook is no longer registered since Graph long-lived tokens are managed manually).
+
+= 1.3.3 =
+* IMPROVED: Social - add scheduled 45-day token refresh checks for Facebook/Instagram, Threads, X, LinkedIn and Tumblr OAuth2 credentials; Mastodon is checked but skipped because its tokens do not expire automatically.
+* IMPROVED: Social - add X / Twitter post-sharing credentials and Tumblr OAuth2 token fields while keeping legacy Tumblr OAuth1 sharing as a fallback.
+
+= 1.3.2 =
+* FIX: AJAX Archive - pass the plugin add-to-cart nonce from single-product and Quick View forms so the CSRF guard added in 1.3.0 accepts valid customer add-to-cart requests.
+
+= 1.3.1 =
+* FIX: Include the Nova Poshta checkout helper class in the release package so Store Settings checkout helpers load without warnings.
+
+= 1.3.0 =
+* SECURITY: Google Drive Importer - strict whitelist on Drive folder IDs prevents query injection into the Drive API `q` parameter
+* SECURITY: AJAX Archive - add-to-cart endpoint now requires a valid nonce (CSRF guard); accepts WC core, Store API or plugin-issued nonces
+* SECURITY: Nova Poshta - `HTTP_X_FORWARDED_FOR` / `CF-Connecting-IP` headers are honoured only when REMOTE_ADDR is in the new TRUSTED_PROXIES whitelist; rate-limit is now atomic via `wp_cache_incr`
+* SECURITY: Social AJAX - 64KB hard cap on POST payload before `json_decode` (memory-exhaustion DoS)
+* SECURITY: Wishlist frontend JS - all user-controlled fields (thumbnail / url / added_at) now run through escHtml before HTML concatenation
+* SECURITY: SVG Registry - explicit `libxml_disable_entity_loader(true)` on PHP < 8.0, plus a 50-level depth guard in clean_node (XXE + stack DoS hardening)
+* SECURITY: Newsletter - `created_by` queue check is now default-deny (only the original author or an administrator can resume a queue)
+* SECURITY: Discounts - reward add-to-cart AJAX now re-validates `is_purchasable()` and `is_in_stock()`
+* SECURITY: Google Drive Importer - `wp_delete_attachment()` is now skipped when the same attachment is referenced by another product as a featured image or in a product gallery
+* SECURITY: Discounts - discount percent is clamped to 0-100 in all reward calculation paths
+* STABILITY: Rewards points - first-time `add()` uses atomic `INSERT ... ON DUPLICATE KEY UPDATE` to eliminate the lost-update race
+* STABILITY: Rewards order reverse - when `deduct()` is capped by a low balance, the shortage is now persisted to order meta and subtracted from any re-completion credit (prevents double-credit on partial-refund edge sequences)
+* STABILITY: Rewards daily cron - global lock + per-user lock around birthday bonus eliminates double-award between racing crons; soft 25s time budget per task
+* STABILITY: Rewards review bonus - dedup key switched from order_id to per-comment marker so a real `order_id == product_id` cannot suppress a legitimate bonus
+* STABILITY: Rewards popup queue - read-modify-write protected by per-user option lock; queue capped at 20 entries to prevent meta growth
+* STABILITY: Discounts - cart mutations made inside `cart_loaded_from_session` now call `cart->set_session()` so they survive the next request
+* STABILITY: Wishlist toggle - 3-second per-product transient lock serialises rapid double-clicks
+* STABILITY: SVG Registry - `recompile_now()` serialised via option lock; old-CSS retention raised from 2 to 5 files to absorb CDN cache lag
+* STABILITY: Store Settings save - admin saves serialised via option lock so concurrent tab saves don't race
+* STABILITY: Store Settings AJAX - `wp_enqueue_scripts` trigger in admin context wrapped in try/catch so misbehaving 3rd-party plugins can't break the response
+* PERFORMANCE: Discounts - profile / conditions / rewards reads are now request-scope-cached; eliminates N+1 SQL on every `before_calculate_totals`
+* PERFORMANCE: AI Search - product term cache primed once per result set; eliminates per-product brand lookup queries
+* PERFORMANCE: AI Search - attribute term cap raised from 500 to 5000 with truncation warning to surface silent omissions
+* PERFORMANCE: Store Settings - variation REST handler primes post + post-meta caches in one batch instead of per-variation SQL
+* PERFORMANCE: Store Settings - `_smttool_discount_sort` clause filter now idempotent; will not duplicate JOINs when the filter fires multiple times in a query
+* PERFORMANCE: Store Settings - best-seller IDs cache invalidated on order completion
+* PERFORMANCE: Google Drive Importer - 10k-file / 60-second cap inside `list_drive_files`, bounded static product caches, explicit 30s timeout on `download_url`, 50MB cap on CSV body
+* PERFORMANCE: Rewards apply-points AJAX - per-user rate-limit (5/min) protects expensive `calculate_totals()` recalculation
+* PERFORMANCE: Wishlist modal - product + brand caches primed before the per-item loop
+* PERFORMANCE: Newsletter - server-side minimum query length on user / product / category search; transient TTL reduced from 7 to 3 days
+* PERFORMANCE: Newsletter - send queue now tracks already-emailed user IDs across batches (cap 50k) to stop multi-role users receiving the same newsletter twice
+* IMPROVED: Checkout phone mask - caret position math fixed (delta against pre-assignment length); now accepts 10-16 digit international numbers instead of forcing exactly 13
+* IMPROVED: AJAX Archive - `filter_stock_status` query string is cast to string before `explode`, preventing silent failures when sent as an array
+* IMPROVED: AJAX Archive - internal product taxonomies (`product_visibility`, `product_shipping_class`) refused as archive context to prevent hidden-product enumeration
+* IMPROVED: Nova Poshta - transport-layer error messages no longer leaked to client (logged server-side)
+* IMPROVED: AI Search frontend - `price_html` injection routed through DOMPurify when available
+
+= 1.2.0 =
+* NEW: AI Search module - OpenAI-powered semantic product search with live drop-down, rate limiting and incremental index builder
+* NEW: Wishlist module - personal wishlists with multi-list support, shareable links and AJAX add/remove
+* NEW: Rewards module - points-based loyalty programme with redemption, auto-actions (registration / review / birthday / level-up), refund-aware accrual and popup + email notifications
+* NEW: Abandon Cart module - logged-in and guest cart recovery with token-protected restore links and branded reminder schedule
+* NEW: Newsletter module - subscriber list, branded composer, queued sending with per-hour cap and shared email template re-used by Rewards and Abandon Cart
+* NEW: Social module - share buttons, social login (Google / Facebook) and a floating contact-channels CTA dock
+* NEW: SMT Router - unified REST response wrapper (success/data/message)
+* NEW: SMT Mailer - shared email service with rate limiting and template branding
+* IMPROVED: Rewards refund/re-completion flow - re-completing a previously refunded order now correctly re-credits points (was blocked by a stale flag)
+* IMPROVED: AJAX archive sidebar refresh - filter chips and dynamic counts now update after every filter change
+* IMPROVED: My Account AJAX tabs auto-scroll to content with theme-controlled offset (scroll-margin-top)
+* IMPROVED: Recently viewed cookie parsed once per request (was re-parsed on every helper call)
+* IMPROVED: Cart count in header cached per request (fragments handle live updates)
+* IMPROVED: 404 fallback products query no longer uses orderby:rand on large catalogs (date + PHP shuffle)
+* IMPROVED: Custom logo loaded eagerly with high fetch priority (LCP)
+* IMPROVED: WC Brands sale-flash unhook now runs once per request (static guard)
+* IMPROVED: Skeleton-loading state + soft fade-in for AJAX archive grid swaps
+* IMPROVED: Reduced-motion preference respected globally (animation/transition durations collapse)
+* IMPROVED: HPOS-ready - wc_get_orders() used throughout, no legacy posts queries
+* IMPROVED: Plugin Check warnings cleaned up (line endings, prepared SQL placeholder helpers, file system operation comments)
+* SECURITY: Filter-combination archive URLs emit noindex via wp_robots (prevents duplicate-content indexation, plays nice with Rank Math / Yoast)
+* SECURITY: REST error paths now return immediately after wp_send_json_error() (defence in depth)
+* SECURITY: All JSON input read with wp_unslash() before json_decode(), no double sanitisation that could corrupt UTF-8
+* FIX: Rewards popup now shows the configured subject as a title (was dropped from the queue, only body was rendered)
+* FIX: Rewards popup queue accepts both new {subject, body} entries and legacy strings for backward compatibility
+* FIX: Variations table reset_variations link no longer reserves layout space when visibility-hidden
+* FIX: Floating shop-toolbar clone no longer creates duplicate ids / for / aria-controls in the DOM
+* FIX: search.php setup_postdata now assigns $GLOBALS['post'] so the_*() functions inside template parts work
+* FIX: cart modal home_url(REQUEST_URI) build path corrected
+* FIX: Yoast / Rank Math primary category honoured by the post card meta helper
+* FIX: tag_escape() used for dynamic heading tags (was esc_attr)
+
+= 1.1.0 =
+* NEW: Role-Based Pricing module (per-role fixed price or percentage discount, per-product overrides)
+* NEW: Unified data layer - SMT_Data_Provider centralizes all option reads and writes
+* NEW: SMT_Cache - three-tier caching (in-memory, WP object cache, transients) with a unified API
+* IMPROVED: Lazy module initialization - Admin/Frontend/Ajax classes load only in the context where they are needed
+* IMPROVED: Active discount profiles query cached per request (reduces DB load during cron runs)
+* IMPROVED: Inline context detection cached per request (was computed three times per page)
+* FIX: Discount badge always fell back to woocommerce_sale_flash due to incorrect module status check
+* FIX: get_profile() and get_rules_for_profile() now use the table name helpers consistently
+* FIX: Admin page classes were not loaded when render_admin() was called after lazy init
+* FIX: Transient cleanup in uninstall.php now uses wpdb::prepare()
+
+= 1.0.4 =
+* NEW: Ajax Archive Engine module
+* NEW: Centralized SVG Registry module
+* NEW: SVG background support for Discounts and Store Settings badges
+* IMPROVED: Badge rendering performance
+* IMPROVED: Centralized SVG CSS compilation system
+* IMPROVED: 10% faster initial page load (SVG optimization)
+* SECURITY: Improved JSON input sanitization
+* FIX: Nonce verification improvements
+* FIX: Plugin Check warnings resolved
+* REMOVED: inline SVG
+
+= 1.0.3 =
+* Fixed missing store-settings module in release package
+* Minor stability improvements
+
+= 1.0.2 =
+* Fixed undefined variable in Discounts cron handler
+
+= 1.0.1 =
+* Added Store Settings module (assets control, cleanup, inline CSS/JS, checkout fields)
+* Checkout customization refactored (Classic checkout only, Block checkout detection added)
+* Fixed WooCommerce checkout field re-rendering (wc-checkout handling)
+* Improved checkout field diff-based saving (no translation overwrite)
+* Added reset option for checkout fields
+* Enhanced badge system (heavy SVG handling, template injection, mutation observer)
+* Optimized best-seller query with transient caching
+* Improved security sanitization (wp_unslash handling, SVG hardening)
+* Added advanced cleanup options (WooCommerce blocks, cart fragments, brands)
+* Performance improvements and codebase stabilization
+* Multiple security and Plugin Check compliance fixes
+
+= 1.0.0 =
+* Initial public release
+* Google Drive Importer module
+* Discount Engine module
+* Transliteration module
+* Modular system and cron support
